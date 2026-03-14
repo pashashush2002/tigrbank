@@ -11,9 +11,13 @@ public class TigrbankApplication {
 
 	public static void main(String[] args) {
 		try(ConfigurableApplicationContext context = SpringApplication.run(TigrbankApplication.class, args)) {
-			BankAccountManager bankAccountManager = context.getBean(BankAccountManager.class);
-			CategoryManager categoryManager = context.getBean(CategoryManager.class);
-			OperationManager operationManager = context.getBean(OperationManager.class);
+			CommandExecutor commandExecutor = context.getBean(CommandExecutor.class);
+			IManager manager1 = commandExecutor.getManager(ManagerTypes.BankAccount);
+			IManager manager2 = commandExecutor.getManager(ManagerTypes.Category);
+			IManager manager3 = commandExecutor.getManager(ManagerTypes.Operation);
+			BankAccountManager bankAccountManager = (BankAccountManager)manager1;
+			CategoryManager categoryManager = (CategoryManager)manager2;
+			OperationManager operationManager = (OperationManager)manager3;
 			int dialog, dialog2;
 			Scanner in = new Scanner(System.in);
 			do {
